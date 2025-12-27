@@ -12,51 +12,38 @@ class FaqItem extends Component {
     isActive: false,
   }
 
-  renderAnswer = () => {
-    const {faqDetails} = this.props
-    const {answerText} = faqDetails
-    const {isActive} = this.state
-
-    if (isActive) {
-      return (
-        <div>
-          <hr className="horizontal-line" />
-          <p className="answer">{answerText}</p>
-        </div>
-      )
-    }
-    return null
-  }
-
   onToggleIsActive = () => {
     this.setState(prevState => ({
       isActive: !prevState.isActive,
     }))
   }
 
-  renderActiveImage = () => {
+  render() {
+    const {faqDetails} = this.props
+    const {questionText, answerText} = faqDetails
     const {isActive} = this.state
     const image = isActive ? MINUS_IMAGE : PLUS_IMAGE
     const altText = isActive ? 'minus' : 'plus'
 
     return (
-      <button className="button" type="button" onClick={this.onToggleIsActive}>
-        <img className="image" src={image} alt={altText} />
-      </button>
-    )
-  }
-
-  render() {
-    const {faqDetails} = this.props
-    const {questionText} = faqDetails
-
-    return (
       <li className="faq-item">
         <div className="question-container">
           <h1 className="question">{questionText}</h1>
-          {this.renderActiveImage()}
+
+          <button
+            className="button"
+            type="button"
+            onClick={this.onToggleIsActive}
+          >
+            <img className="image" src={image} alt={altText} />
+          </button>
         </div>
-        {this.renderAnswer()}
+        {isActive && (
+          <div>
+            <hr className="horizontal-line" />
+            <p className="answer">{answerText}</p> //{} brackets is important
+          </div>
+        )}
       </li>
     )
   }
